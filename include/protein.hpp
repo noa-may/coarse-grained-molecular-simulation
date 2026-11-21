@@ -50,7 +50,7 @@ public:
 
     void initialize_positions();
 
-    const std::string& get_sequence const();
+    const std::string& get_sequence() const;
     const std::vector<Residue>& get_residues() const;
 
 

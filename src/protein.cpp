@@ -2,7 +2,7 @@
 
 
 #include "protein.hpp"
-#include "utils.hpp"
+
 
 #include <string> 
 #include <vector>
