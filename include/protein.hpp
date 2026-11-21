@@ -10,17 +10,29 @@
 struct Residue {
     char identity;
 
-    double mass;
-    double charge;
-    double sigma;
-    double lambda;
+    //mw
+    double mass{};
+
+    //q in units of elementary charge
+    double charge{};
+
+    //effective bead diameter (nm)
+    double sigma{};
+
+    //hydrophobicity interaction parameter
+    double lambda{};
+
+    //equilibrium bond length (nm)
+    double bond_len{};
 
     //position, velocity, and force in x, y, and z directions
-    std::array<double, 3> position;
-    std::array<double, 3> velocity; 
-    std::array<double, 3> force;
+    //using array<double, 3> instead of vector<double> {0,0,0} because
+    //array will prevent accidental dimension change
+    std::array<double, 3> position{};
+    std::array<double, 3> velocity{}; 
+    std::array<double, 3> force{};
 
-}
+};
 
 //Protein Class---------------------------------------------------
 class Protein{
@@ -33,8 +45,8 @@ public:
 
     void initialize_positions();
 
-    const std::string& get_sequence() const;
-    const std::vector<Residue>& get_residues const;
+    const std::string& get_sequence();
+    const std::vector<Residue>& get_residues() const;
 
 
-}
+};
