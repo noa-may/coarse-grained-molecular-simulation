@@ -1,0 +1,7 @@
+REMARK   1 CREATED WITH MDTraj 1.11.2, 2026-11-20
+CRYST1  200.000  200.000  200.000  90.00  90.00  90.00 P 1           1 
+ATOM      1 aSyn COM A   0     -40.926  30.669  17.313  1.00  0.00           C  
+TER       2      COM A   0
+ATOM      3 Tau3 COM B   1     -50.124  28.375  38.097  1.00  0.00           C  
+TER       4      COM B   1
+END

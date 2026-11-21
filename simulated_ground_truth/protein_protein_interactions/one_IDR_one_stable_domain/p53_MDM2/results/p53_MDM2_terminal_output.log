@@ -1,0 +1,29 @@
+Adding charges for both termini of p53.
+Adding charges for both termini of MDM2.
+Total number of components in the system: 2
+Total number of molecules in the system: 2
+Ashbaugh-Hatch potential between particles with lambda=1 and sigma=0.68 at 2.0 nm: -0.0051627815139227455 kJ/mol
+Debye-Hückel potential between unit charges at 4.0 nm: 0.0026929581620513438 kJ/mol
+Component 0, Molecule 0: p53
+Component 1, Molecule 0: MDM2
+169 particles in the system
+---------- FORCES ----------
+ah: 169 particles, 167 exclusions
+yu: 169 particles, 167 exclusions
+0.01 /ps 293.0 K
+Running on CPU
+No checkpoint file p53_MDM2/restart.chk found: Starting from new system configuration
+Writing trajectory to new file p53_MDM2/p53_MDM2.dcd
+Minimizing energy.
+STARTING SIMULATION
+100%|████████████████████████████████████████████| 10/10 [02:54<00:00, 17.42s/it]
+/opt/anaconda3/envs/calvados/lib/python3.13/site-packages/MDAnalysis/coordinates/DCD.py:165: DeprecationWarning: DCDReader currently makes independent timesteps by copying self.ts while other readers update self.ts inplace. This behavior will be changed in 3.0 to be the same as other readers. Read more at https://github.com/MDAnalysis/mdanalysis/issues/3889 to learn if this change in behavior might affect you.
+  warnings.warn("DCDReader currently makes independent timesteps"
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+p53
+[0]
+MDM2
+[1]
