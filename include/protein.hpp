@@ -5,10 +5,11 @@
 #include <string> 
 #include <vector>
 #include <array>
+#include <unordered_map>
 
 //Residue struct---------------------------------------------------
 struct Residue {
-    char identity;
+    char identity{};
 
     //mw
     double mass{};
@@ -32,6 +33,10 @@ struct Residue {
     std::array<double, 3> velocity{}; 
     std::array<double, 3> force{};
 
+    //share lookup table for all residues
+    static std::unordered_map<char, Residue> parameters;
+    static void load_parameters(const std::string& filepath);
+
 };
 
 //Protein Class---------------------------------------------------
@@ -45,7 +50,7 @@ public:
 
     void initialize_positions();
 
-    const std::string& get_sequence();
+    const std::string& get_sequence const();
     const std::vector<Residue>& get_residues() const;
 
 

@@ -8,6 +8,9 @@
 #include <string>
 #include <unordered_map>
 
+#include "protein.hpp"
+
+
 
 //sequence input and output
 def read_fasta(const std::string& filepath);

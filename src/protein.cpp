@@ -2,13 +2,76 @@
 
 #pragma once
 
-#include protein.hpp
+#include "protein.hpp"
+#include "utils.hpp"
 
 #include <string> 
 #include <vector>
 #include <array>
 
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
+#include <unordered_map>
 
+
+//residue member functions-------------------------------------------
+ std::unordered_map<char, Residue> Residue::parameters;
+//read residue params from csv
+void Residue::load_parameters(const std::string& filepath) {
+
+std::ifstream file(filepath);
+
+    if(!file.is_open()){
+        throw std::runtime_error("Could no open: " + filepath);
+    }
+
+    std::string line;
+
+    //skip csv header
+    std::getline(file, line);
+
+
+    while(std::getline(file, line)){
+        std::stringstream ss(line);
+        std::string value;
+
+        Residue residue;
+
+        //one letter amino acid char
+        std::getline(ss, value, ",");
+        residue.identity = value.at(0)
+
+        // Three-letter code (not stored)
+        std::getline(ss, value, ',');
+
+        // Molecular weight
+        std::getline(ss, value, ',');
+        residue.mass = std::stod(value);
+
+        // Lambda
+        std::getline(ss, value, ',');
+        residue.lambda = std::stod(value);
+
+        // Sigma
+        std::getline(ss, value, ',');
+        residue.sigma = std::stod(value);
+
+        // Charge
+        std::getline(ss, value, ',');
+        residue.charge = std::stod(value);
+
+        // Bond length
+        std::getline(ss, value, ',');
+        residue.bond_len = std::stod(value);
+
+        loaded_parameters[residue.identity] = residue;
+    }
+
+    parameters = std::move(loaded_parameters);
+
+}
+//protein member functions-------------------------------------------
 void Protein::initialize_positions(){
   
     //x position (y and z will be 0 in {x, 0, 0})
@@ -29,4 +92,7 @@ const std::string& Protein::get_sequence const(){
 const std::vector<Residue>& Protein::get_residues() const{
     return residues;
 }
+
+
+//protein object constructor--------------------------------
 
