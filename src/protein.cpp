@@ -22,7 +22,7 @@ void Residue::load_parameters(const std::string& filepath) {
 std::ifstream file(filepath);
 
     if(!file.is_open()){
-        throw std::runtime_error("Could no open: " + filepath);
+        throw std::runtime_error("Could not open: " + filepath);
     }
 
     std::unordered_map<char, Residue> loaded_parameters;
@@ -95,4 +95,13 @@ const std::vector<Residue>& Protein::get_residues() const{
 
 
 //protein object constructor--------------------------------
-Protein::Protein(const std::string& sequence)
+Protein::Protein(const std::string& input_sequence)
+    : sequence(input_sequence) //inits the member variable sequence using the input argument
+{
+    for (char amino_acid : input_sequence){
+        Residue residue = Residue::parameters.at(amino_acid);
+        residues.push_back(residue);
+    }
+
+    initialize_positions();
+}
