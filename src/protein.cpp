@@ -95,4 +95,4 @@ const std::vector<Residue>& Protein::get_residues() const{
 
 
 //protein object constructor--------------------------------
-
+Protein::Protein(const std::string& sequence)
