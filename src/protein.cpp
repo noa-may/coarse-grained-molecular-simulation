@@ -1,6 +1,5 @@
 //here we will put the implementation of the protein class method functions, taken from protein.hpp
 
-#pragma once
 
 #include "protein.hpp"
 #include "utils.hpp"
@@ -26,6 +25,7 @@ std::ifstream file(filepath);
         throw std::runtime_error("Could no open: " + filepath);
     }
 
+    std::unordered_map<char, Residue> loaded_parameters;
     std::string line;
 
     //skip csv header
@@ -39,8 +39,8 @@ std::ifstream file(filepath);
         Residue residue;
 
         //one letter amino acid char
-        std::getline(ss, value, ",");
-        residue.identity = value.at(0)
+        std::getline(ss, value, ',');
+        residue.identity = value.at(0);
 
         // Three-letter code (not stored)
         std::getline(ss, value, ',');
@@ -78,13 +78,13 @@ void Protein::initialize_positions(){
     double x = 0.0;
 
     for (Residue& residue : residues){
-        residues.position = {x, 0.0, 0.0};
+        residue.position = {x, 0.0, 0.0};
 
-        residue += residue.bond_len;
+        x += residue.bond_len;
     }
 }
 
-const std::string& Protein::get_sequence const(){
+const std::string& Protein::get_sequence() const{
     return sequence;
 }
 
