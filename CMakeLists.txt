@@ -41,4 +41,13 @@ link_libraries(common)
 
 # If Needed Make Modifications below this line 
 
-add_executable(hw_5_2 src/hw_5_2.cpp)
+add_executable(grp-group2 
+    src/main.cpp
+    src/boundary.cpp
+    src/utils.cpp
+    src/forces.cpp
+    src/simulation.cpp
+)
+
+# Add include directory so compiler can find .hpp files
+target_include_directories(grp-group2 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

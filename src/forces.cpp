@@ -1,1 +1,89 @@
+#include "forces.hpp"
+
+double ashbaugh_hatch_potential(double r, double sigma, double lambda, double rc) {
+
+    // Avoid division by zero
+    if (r < 1e-10) return 1e10;
+    
+    double sigma_r = sigma / r;
+    double sig_r6 = sigma_r * sigma_r * sigma_r * sigma_r * sigma_r * sigma_r;
+    double sig_r12 = sig_r6 * sig_r6;
+    
+    // LJ potential function: 4*epsilon*((sigma/r)^12 - (sigma/r)^6)
+    // Using ENERGY_SCALE constant from simulation module
+    const double ENERGY_SCALE = 0.8368;  // kJ/mol
+    
+    auto lj = [&](double r_eval) -> double {
+        double sr = sigma / r_eval;
+        double sr6 = sr * sr * sr * sr * sr * sr;
+        double sr12 = sr6 * sr6;
+        return 4.0 * ENERGY_SCALE * (sr12 - sr6);
+    };
+    
+    // Transition distance for LJ minimum: r* = 2^(1/6)*sigma ≈ 1.122*sigma
+    double r_min = std::pow(2.0, 1.0/6.0) * sigma;
+    
+    if (r < r_min) {
+        // Attractive region: r < 2^(1/6)*sigma
+        double lj_r = 4.0 * ENERGY_SCALE * (sig_r12 - sig_r6);
+        double lj_rc = lj(rc);
+        return lj_r - lambda * lj_rc + ENERGY_SCALE * (1.0 - lambda);
+    } 
+    else if (r <= rc) {
+        // Linear continuation region: 2^(1/6)*sigma <= r <= r_c
+        double lj_r = 4.0 * ENERGY_SCALE * (sig_r12 - sig_r6);
+        double lj_rc = lj(rc);
+        return lambda * (lj_r - lj_rc); // Energy in kJ/mol
+    } 
+    else {
+        // Beyond cutoff: zero energy
+        return 0.0; // Energy in kJ/mol
+    }
+}
+
+double ashbaugh_hatch_force(double r, double sigma, double lambda, double rc) {
+    
+    if (r < 1e-10 || r > rc) return 0.0;
+    
+    const double ENERGY_SCALE = 0.8368;  // kJ/mol
+    
+    double sigma_r = sigma / r;
+    double sig_r6 = sigma_r * sigma_r * sigma_r * sigma_r * sigma_r * sigma_r;
+    double sig_r12 = sig_r6 * sig_r6;
+    
+    double r_min = std::pow(2.0, 1.0/6.0) * sigma;
+    
+    // dU/dr = -24*epsilon * (2*(sigma/r)^12 - (sigma/r)^6) / r
+    double lj_derivative = 24.0 * ENERGY_SCALE * (2.0 * sig_r12 - sig_r6) / r;
+    
+    if (r < r_min) {
+        return lj_derivative;
+    } else if (r <= rc) {
+        return lambda * lj_derivative;
+    } else {
+        return 0.0;
+    }
+}
+
+double calculate_pair_energy(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vector3d& pos2, double sigma_ij, double lambda_ij, double rc) {
+    
+    double r = minimum_image_distance(box, pos1, pos2);
+    
+    return ashbaugh_hatch_potential(r, sigma_ij, lambda_ij, rc); // energy in kJ/mol
+}
+
+Eigen::Vector3d calculate_pair_force(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vector3d& pos2, double sigma_ij, double lambda_ij, double rc) {
+    
+    Eigen::Vector3d r_vec = minimum_image_vector(box, pos1, pos2);
+    double r = r_vec.norm();
+    
+    if (r < 1e-10 || r > rc) 
+    {
+        return Eigen::Vector3d::Zero();
+    }
+    
+    double f_mag = ashbaugh_hatch_force(r, sigma_ij, lambda_ij, rc);
+
+    return -f_mag * (r_vec / r);  // Negative gradient
+}
 

@@ -1,1 +1,65 @@
+#ifndef FORCES_HPP
+#define FORCES_HPP
+
+#include <Eigen/Dense>
+#include <cmath>
+#include "boundary.hpp"
+#include "utils.hpp"
+
+/*
+ Force field calculations for CALVADOS simulations.
+ Implements the Ashbaugh-Hatch potential for hydrophobic interactions
+ and pair force/energy calculations with periodic boundary conditions.
+ */
+
+/* Ashbaugh-Hatch Potential
+    Modified Lennard-Jones potential for hydrophobic interactions between protein beads.
+    This potential models both attractive and repulsive interactions based on the stickiness parameter lambda.
+     
+    Parameters: 
+    r = Distance between beads
+    sigma = Combined bead diameter (sigma_ij)
+    lambda = Stickiness parameter (0 = repulsive, 1 = attractive)
+    rc = Cutoff distance
+*/
+double ashbaugh_hatch_potential(double r, double sigma, double lambda, double rc = 2.0);
+
+/* Calculate force from Ashbaugh-Hatch potential
+    Computes the negative derivative of the potential with respect to distance.
+    This is used for force calculations in molecular dynamics.
+
+    Parameters:
+    r = Distance between beads in nm
+    sigma = Combined bead diameter in nm
+    lambda = Stickiness parameter
+    rc = Cutoff distance in nm
+ */ 
+double ashbaugh_hatch_force(double r, double sigma, double lambda, double rc = 2.0);
+
+/* Pair interaction energy with periodic boundaries
+    Complete calculation of Ashbaugh-Hatch energy between two beads, including periodic boundary condition handling.
+    
+    Parameters:
+        box Simulation box
+        pos1 Position of bead 1
+        pos2 Position of bead 2
+        sigma_ij Combined diameter parameter
+        lambda_ij Combined stickiness parameter
+        rc Cutoff distance
+*/
+double calculate_pair_energy(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vector3d& pos2, double sigma_ij, double lambda_ij, double rc = 2.0);
+
+/* Calculation of force between two beads using Ashbaugh-Hatch potential and minimum image convention.
+ 
+    Parameters:
+    box Simulation box
+    pos1 Position of bead 1
+    pos2 Position of bead 2
+    sigma_ij Combined diameter parameter
+    lambda_ij Combined stickiness parameter
+    rc Cutoff distance
+*/
+Eigen::Vector3d calculate_pair_force(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vector3d& pos2, double sigma_ij, double lambda_ij, double rc = 2.0);
+
+#endif  // FORCES_HPP
 
