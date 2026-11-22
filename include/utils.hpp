@@ -18,9 +18,9 @@
 #include "boundary.hpp"
 
 // //sequence input and output
-// def read_fasta(const std::string& filepath);
+//  td::string read_fasta(const std::string& filepath);
 
-// ref write_fasta()
+// void write_fasta();
 
 
 // //sequence analysis
