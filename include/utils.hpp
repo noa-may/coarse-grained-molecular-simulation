@@ -3,13 +3,13 @@
 
 //these are modelled after the calvados functions
 
-#ifndef UTILS_HPP
-#define UTILS_HPP
+//#ifndef UTILS_HPP
+//#define UTILS_HPP
+
+#pragma once
 
 #include <string>
 #include <unordered_map>
-
-#include "protein.hpp"
 
 #include <Eigen/Dense>
 #include <cmath>
@@ -18,9 +18,9 @@
 #include "boundary.hpp"
 
 // //sequence input and output
-// def read_fasta(const std::string& filepath);
+// std::string read_fasta(const std::string& filepath);
 
-// ref write_fasta()
+// void write_fasta();
 
 
 // //sequence analysis
@@ -77,4 +77,4 @@ double minimum_image_distance(SimulationBox box, Eigen::Vector3d pos1, Eigen::Ve
 */
 Eigen::Vector3d minimum_image_vector(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vector3d pos2);
 
-#endif  // UTILS_HPP
+//#endif  // UTILS_HPP
