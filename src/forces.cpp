@@ -91,3 +91,8 @@ double harmonic_bond_potential(double distance, double bond_length) {
     double stretch = distance - bond_length;
     return 0.5 * harmonic_bond_spring_constant * stretch * stretch;
 }
+
+double harmonic_bond_force(double distance, double bond_length) {
+    double stretch = distance - bond_length;
+    return -harmonic_bond_spring_constant * stretch;
+}
