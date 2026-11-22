@@ -132,3 +132,21 @@ void add_chain_harmonic_bond_forces(std::vector<Residue>& chain, SimulationBox b
         }
     }
 }
+
+double chain_ashbaugh_hatch_energy(const std::vector<Residue>& chain, SimulationBox box) {
+    double total_energy = 0.0;
+    for (size_t first_bead = 0; first_bead < chain.size(); ++first_bead) {
+        for (size_t second_bead = first_bead + 2; second_bead < chain.size(); ++second_bead) {
+            const Residue& first = chain[first_bead];
+            const Residue& second = chain[second_bead];
+
+            Eigen::Vector3d first_position(first.position[0], first.position[1], first.position[2]);
+            Eigen::Vector3d second_position(second.position[0], second.position[1], second.position[2]);
+
+            double pair_sigma = 0.5 * (first.sigma + second.sigma);
+            double pair_lambda = 0.5 * (first.lambda + second.lambda);
+            total_energy += calculate_pair_energy(box, first_position, second_position, pair_sigma, pair_lambda);
+        }
+    }
+    return total_energy;
+}
