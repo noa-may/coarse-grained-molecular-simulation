@@ -67,6 +67,9 @@ const double harmonic_bond_spring_constant = 8033.0;
 // energy of one bond in kJ/mol, distances in nm
 double harmonic_bond_potential(double distance, double bond_length);
 
+// force along the bond in kJ/mol/nm: positive pushes the two beads apart, negative pulls them together
+double harmonic_bond_force(double distance, double bond_length);
+
 #endif  // FORCES_HPP
 
 
