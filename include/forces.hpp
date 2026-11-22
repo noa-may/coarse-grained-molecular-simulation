@@ -79,6 +79,9 @@ double chain_harmonic_bond_energy(const std::vector<Residue>& chain, SimulationB
 // adds the bond force to every bead of one chain, in kJ/mol/nm; it adds to bead.force, so set forces to zero first
 void add_chain_harmonic_bond_forces(std::vector<Residue>& chain, SimulationBox box);
 
+// Ashbaugh-Hatch energy of one chain in kJ/mol: every pair of beads except bonded neighbours, nothing beyond 2 nm
+double chain_ashbaugh_hatch_energy(const std::vector<Residue>& chain, SimulationBox box);
+
 #endif  // FORCES_HPP
 
 
