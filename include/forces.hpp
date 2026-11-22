@@ -3,8 +3,11 @@
 
 #include <Eigen/Dense>
 #include <cmath>
+#include <vector>
 #include "boundary.hpp"
 #include "utils.hpp"
+#include "protein.hpp"
+
 
 /*
  Force field calculations for CALVADOS simulations.
@@ -69,6 +72,9 @@ double harmonic_bond_potential(double distance, double bond_length);
 
 // force along the bond in kJ/mol/nm: positive pushes the two beads apart, negative pulls them together
 double harmonic_bond_force(double distance, double bond_length);
+
+// total bond energy of one chain in kJ/mol: one spring between each pair of neighbouring beads
+double chain_harmonic_bond_energy(const std::vector<Residue>& chain, SimulationBox box);
 
 #endif  // FORCES_HPP
 
