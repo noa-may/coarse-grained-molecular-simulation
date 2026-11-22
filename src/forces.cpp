@@ -87,3 +87,28 @@ Eigen::Vector3d calculate_pair_force(SimulationBox box, Eigen::Vector3d pos1, Ei
     return -f_mag * (r_vec / r);  // Negative gradient
 }
 
+double harmonic_bond_potential(double distance, double bond_length) {
+    double stretch = distance - bond_length;
+    return 0.5 * harmonic_bond_spring_constant * stretch * stretch;
+}
+
+double harmonic_bond_force(double distance, double bond_length) {
+    double stretch = distance - bond_length;
+    return -harmonic_bond_spring_constant * stretch;
+}
+
+double chain_harmonic_bond_energy(const std::vector<Residue>& chain, SimulationBox box) {
+    double total_energy = 0.0;
+    for (size_t bead = 0; bead + 1 < chain.size(); ++bead) {
+        const Residue& first = chain[bead];
+        const Residue& second = chain[bead + 1];
+
+        Eigen::Vector3d first_position(first.position[0], first.position[1], first.position[2]);
+        Eigen::Vector3d second_position(second.position[0], second.position[1], second.position[2]);
+        double distance = minimum_image_distance(box, first_position, second_position);
+
+        double bond_length = 0.5 * (first.bond_len + second.bond_len);
+        total_energy += harmonic_bond_potential(distance, bond_length);
+    }
+    return total_energy;
+}
