@@ -87,3 +87,7 @@ Eigen::Vector3d calculate_pair_force(SimulationBox box, Eigen::Vector3d pos1, Ei
     return -f_mag * (r_vec / r);  // Negative gradient
 }
 
+double harmonic_bond_potential(double distance, double bond_length) {
+    double stretch = distance - bond_length;
+    return 0.5 * harmonic_bond_spring_constant * stretch * stretch;
+}
