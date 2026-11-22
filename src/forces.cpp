@@ -150,3 +150,18 @@ double chain_ashbaugh_hatch_energy(const std::vector<Residue>& chain, Simulation
     }
     return total_energy;
 }
+
+double between_chains_ashbaugh_hatch_energy(const std::vector<Residue>& first_chain, const std::vector<Residue>& second_chain, SimulationBox box) {
+    double total_energy = 0.0;
+    for (const Residue& first : first_chain) {
+        for (const Residue& second : second_chain) {
+            Eigen::Vector3d first_position(first.position[0], first.position[1], first.position[2]);
+            Eigen::Vector3d second_position(second.position[0], second.position[1], second.position[2]);
+
+            double pair_sigma = 0.5 * (first.sigma + second.sigma);
+            double pair_lambda = 0.5 * (first.lambda + second.lambda);
+            total_energy += calculate_pair_energy(box, first_position, second_position, pair_sigma, pair_lambda);
+        }
+    }
+    return total_energy;
+}
