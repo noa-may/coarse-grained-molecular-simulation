@@ -112,3 +112,23 @@ double chain_harmonic_bond_energy(const std::vector<Residue>& chain, SimulationB
     }
     return total_energy;
 }
+
+void add_chain_harmonic_bond_forces(std::vector<Residue>& chain, SimulationBox box) {
+    for (size_t bead = 0; bead + 1 < chain.size(); ++bead) {
+        Residue& first = chain[bead];
+        Residue& second = chain[bead + 1];
+
+        Eigen::Vector3d first_position(first.position[0], first.position[1], first.position[2]);
+        Eigen::Vector3d second_position(second.position[0], second.position[1], second.position[2]);
+        Eigen::Vector3d first_to_second = minimum_image_vector(box, first_position, second_position);
+        double distance = first_to_second.norm();
+
+        double bond_length = 0.5 * (first.bond_len + second.bond_len);
+        Eigen::Vector3d force_on_second = harmonic_bond_force(distance, bond_length) * first_to_second / distance;
+
+        for (int axis = 0; axis < 3; ++axis) {
+            second.force[axis] += force_on_second[axis];
+            first.force[axis] -= force_on_second[axis];
+        }
+    }
+}
