@@ -61,5 +61,12 @@ double calculate_pair_energy(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vec
 */
 Eigen::Vector3d calculate_pair_force(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vector3d& pos2, double sigma_ij, double lambda_ij, double rc = 2.0);
 
+// spring constant of the bond between neighbouring beads, in kJ/mol/nm^2
+const double harmonic_bond_spring_constant = 8033.0;
+
+// energy of one bond in kJ/mol, distances in nm
+double harmonic_bond_potential(double distance, double bond_length);
+
 #endif  // FORCES_HPP
+
 
