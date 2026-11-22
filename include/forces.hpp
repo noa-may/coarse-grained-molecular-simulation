@@ -76,6 +76,9 @@ double harmonic_bond_force(double distance, double bond_length);
 // total bond energy of one chain in kJ/mol: one spring between each pair of neighbouring beads
 double chain_harmonic_bond_energy(const std::vector<Residue>& chain, SimulationBox box);
 
+// adds the bond force to every bead of one chain, in kJ/mol/nm; it adds to bead.force, so set forces to zero first
+void add_chain_harmonic_bond_forces(std::vector<Residue>& chain, SimulationBox box);
+
 #endif  // FORCES_HPP
 
 
