@@ -165,3 +165,41 @@ double between_chains_ashbaugh_hatch_energy(const std::vector<Residue>& first_ch
     }
     return total_energy;
 }
+
+void add_pair_ashbaugh_hatch_force(Residue& first, Residue& second, SimulationBox box) {
+    // copy the positions into Eigen vectors, the type Joyce's pair force takes
+    Eigen::Vector3d first_position(first.position[0], first.position[1], first.position[2]);
+    Eigen::Vector3d second_position(second.position[0], second.position[1], second.position[2]);
+
+    // CALVADOS rule: the pair's size and stickiness are the averages of the two beads
+    double pair_sigma = 0.5 * (first.sigma + second.sigma);
+    double pair_lambda = 0.5 * (first.lambda + second.lambda);
+
+    // calculate_pair_force returns the force on the FIRST position it is given,
+    // already using the minimum image and zero beyond the 2 nm cutoff
+    Eigen::Vector3d force_on_first = calculate_pair_force(box, first_position, second_position, pair_sigma, pair_lambda);
+
+    // Newton's third law: the second bead feels the same force in the opposite direction
+    for (int axis = 0; axis < 3; ++axis) {
+        first.force[axis] += force_on_first[axis];
+        second.force[axis] -= force_on_first[axis];
+    }
+}
+
+void add_chain_ashbaugh_hatch_forces(std::vector<Residue>& chain, SimulationBox box) {
+    // every pair inside the chain once; starting at first_bead + 2 skips the bonded neighbour
+    for (size_t first_bead = 0; first_bead < chain.size(); ++first_bead) {
+        for (size_t second_bead = first_bead + 2; second_bead < chain.size(); ++second_bead) {
+            add_pair_ashbaugh_hatch_force(chain[first_bead], chain[second_bead], box);
+        }
+    }
+}
+
+void add_between_chains_ashbaugh_hatch_forces(std::vector<Residue>& first_chain, std::vector<Residue>& second_chain, SimulationBox box) {
+    // the two proteins are not bonded to each other, so every pair counts
+    for (Residue& first : first_chain) {
+        for (Residue& second : second_chain) {
+            add_pair_ashbaugh_hatch_force(first, second, box);
+        }
+    }
+}
