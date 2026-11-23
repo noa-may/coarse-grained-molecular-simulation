@@ -85,6 +85,15 @@ double chain_ashbaugh_hatch_energy(const std::vector<Residue>& chain, Simulation
 // Ashbaugh-Hatch energy between two chains in kJ/mol: every bead of one with every bead of the other, nothing beyond 2 nm
 double between_chains_ashbaugh_hatch_energy(const std::vector<Residue>& first_chain, const std::vector<Residue>& second_chain, SimulationBox box);
 
+// adds the Ashbaugh-Hatch force between two beads to both of them, equal and opposite; adds to bead.force
+void add_pair_ashbaugh_hatch_force(Residue& first, Residue& second, SimulationBox box);
+
+// adds the Ashbaugh-Hatch force inside one chain to every bead, skipping bonded neighbours; adds to bead.force
+void add_chain_ashbaugh_hatch_forces(std::vector<Residue>& chain, SimulationBox box);
+
+// adds the Ashbaugh-Hatch force between two chains to every bead of both; adds to bead.force
+void add_between_chains_ashbaugh_hatch_forces(std::vector<Residue>& first_chain, std::vector<Residue>& second_chain, SimulationBox box);
+
 #endif  // FORCES_HPP
 
 
