@@ -2,6 +2,15 @@
 
 #include <stdexcept>
 
+//resets the forces of a residue chain / sequence to 0
+void reset_forces(std::vector<Residue>& chain) {
+    for (Residue& bead : chain) {
+        for (int axis = 0; axis < 3; ++axis) {
+            bead.force[axis] = 0.0;
+        }
+    }
+}
+
 double ashbaugh_hatch_potential(double r, double sigma, double lambda, double rc) {
 
     // Avoid division by zero
@@ -286,4 +295,50 @@ void add_between_chains_debye_huckel_forces(std::vector<Residue>& first_chain, s
             add_pair_debye_huckel_force(first_chain[i], second_chain[j], box, debye_length, dielectric, rc);
         }
     }
+}
+
+//summing all the forces together, all equations, on residue - residue forces within a protein, and between two proteins as well
+void calculate_forces(
+    Protein& protein_A,
+    Protein& protein_B,
+    const SimulationBox& box,
+    double debye_length,
+    double dielectric,
+    double rc
+) {
+    // Reference the original residue vectors
+    std::vector<Residue>& chain_A = protein_A.get_residues();
+    std::vector<Residue>& chain_B = protein_B.get_residues();
+
+    // Reset forces so theres no lingering values from a previous calculation
+    reset_forces(chain_A);
+    reset_forces(chain_B);
+
+    // Harmonic bond forces
+    add_chain_harmonic_bond_forces(chain_A, box);
+    add_chain_harmonic_bond_forces(chain_B, box);
+
+    // Intrachain Ashbaugh-Hatch forces
+    add_chain_ashbaugh_hatch_forces(chain_A, box);
+    add_chain_ashbaugh_hatch_forces(chain_B, box);
+
+    // Interchain Ashbaugh-Hatch forces
+    add_between_chains_ashbaugh_hatch_forces(
+        chain_A, chain_B, box
+    );
+
+    // Intrachain Debye-Huckel forces
+    add_chain_debye_huckel_forces(
+        chain_A, box, debye_length, dielectric, rc
+    );
+
+    add_chain_debye_huckel_forces(
+        chain_B, box, debye_length, dielectric, rc
+    );
+
+    // Interchain Debye-Huckel forces
+    add_between_chains_debye_huckel_forces(
+        chain_A, chain_B, box,
+        debye_length, dielectric, rc
+    );
 }
