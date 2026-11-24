@@ -56,7 +56,7 @@ public:
     const std::vector<Residue>& get_residues() const;
 
 //mutable getter (can be changed outside the class)
-    std::vector<Residue> get_residues();
+    std::vector<Residue>& get_residues();
 
 
 };
