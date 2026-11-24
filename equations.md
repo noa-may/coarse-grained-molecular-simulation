@@ -71,3 +71,5 @@ $Z_i$ and $Z_j$ are the bead charge numbers, $e$ is the elementary charge, $\eps
 For the force on bead $j$, it is multipled by the minimum-image unit vector pointing from bead $i$ to bead $j$; the force on bead $i$ is opposite. The constant shift makes the energy zero at the cutoff but doesn't make the force continuous there. Energy is expressed in kJ/mol, distance in nm, and force in kJ/mol/nm.
 
 Forces accumulate on residues. Overlapping charged pairs are rejected because the potential is singular; pairs with a neutral bead have zero interaction even at zero separation.
+
+**REMINDER TO SELF TO WRITE THE VELOCITY VERLET EQUATION**
