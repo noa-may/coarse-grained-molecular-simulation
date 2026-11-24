@@ -94,7 +94,7 @@ const std::vector<Residue>& Protein::get_residues() const{
 }
 
 //mutable getter (can be changed outside the class)
-std::vector<Residue> Protein::get_residues(){
+std::vector<Residue>& Protein::get_residues(){
      return residues;
 }
 
