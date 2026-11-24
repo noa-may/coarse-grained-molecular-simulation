@@ -107,6 +107,9 @@ void add_pair_debye_huckel_force(Residue& first, Residue& second, SimulationBox 
 void add_chain_debye_huckel_forces(std::vector<Residue>& chain, SimulationBox box, double debye_length, double dielectric, double rc = 4.0);
 void add_between_chains_debye_huckel_forces(std::vector<Residue>& first_chain, std::vector<Residue>& second_chain, SimulationBox box, double debye_length, double dielectric, double rc = 4.0);
 
+//*Reset forces function to set them to 0
+void reset_forces(std::vector<Residue>& chain);
+
 #endif  // FORCES_HPP
 
 
