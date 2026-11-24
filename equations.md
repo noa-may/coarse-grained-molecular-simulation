@@ -43,3 +43,31 @@ This computes the distance by:
 3. Computing the magnitude of the wrapped vector
 
 The minimum image convention ensures that only the shortest distance between periodic images is used in potential energy calculations. 
+
+
+
+#### Debye Huckel potential and force
+
+The Debye Huckel potential models electrostatic interactions between charged beads. Equation 4 of the CALVADOS paper truncates and shifts the potential at $r_{c,\mathrm{DH}} = 4.0$ nm:
+
+$$u_{\mathrm{DH}}(r) = \begin{cases}
+\displaystyle \frac{Z_i Z_j e^2}{4\pi\epsilon_0\epsilon_r}
+\left[\frac{e^{-r/D}}{r} - \frac{e^{-r_{c,\mathrm{DH}}/D}}{r_{c,\mathrm{DH}}}\right]
+& r \leq r_{c,\mathrm{DH}} \\
+0 & r > r_{c,\mathrm{DH}}
+\end{cases}$$
+
+The radial force is the negative derivative of the potential:
+
+$$F_{\mathrm{DH}}(r) = -\frac{du_{\mathrm{DH}}}{dr} = \begin{cases}
+\displaystyle \frac{Z_i Z_j e^2}{4\pi\epsilon_0\epsilon_r}
+e^{-r/D}\left(\frac{1}{r^2} + \frac{1}{Dr}\right)
+& r \leq r_{c,\mathrm{DH}} \\
+0 & r > r_{c,\mathrm{DH}}
+\end{cases}$$
+
+$Z_i$ and $Z_j$ are the bead charge numbers, $e$ is the elementary charge, $\epsilon_0$ is the vacuum permittivity, and $\epsilon_r$ is the relative dielectric constant. $D = \sqrt{1/8\pi B I}$ is the Debye length, $B = e^2/(4\pi\epsilon_0\epsilon_r k_B T)$ is the Bjerrum length and $I$ is ionic strength (mol/L) expressed as a number density. 
+
+For the force on bead $j$, it is multipled by the minimum-image unit vector pointing from bead $i$ to bead $j$; the force on bead $i$ is opposite. The constant shift makes the energy zero at the cutoff but doesn't make the force continuous there. Energy is expressed in kJ/mol, distance in nm, and force in kJ/mol/nm.
+
+Forces accumulate on residues. Overlapping charged pairs are rejected because the potential is singular; pairs with a neutral bead have zero interaction even at zero separation.

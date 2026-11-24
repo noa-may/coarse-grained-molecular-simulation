@@ -94,6 +94,19 @@ void add_chain_ashbaugh_hatch_forces(std::vector<Residue>& chain, SimulationBox 
 // adds the Ashbaugh-Hatch force between two chains to every bead of both; adds to bead.force
 void add_between_chains_ashbaugh_hatch_forces(std::vector<Residue>& first_chain, std::vector<Residue>& second_chain, SimulationBox box);
 
+// Debye-Huckel inputs: distance and Debye length in nm, charges in elementary charge units, and a dimensionless relative dielectric constant. 
+// Energies are in kJ/mol and radial forces in kJ/mol/nm; positive force is repulsive.
+double debye_huckel_potential(double distance, double charge1, double charge2, double debye_length, double dielectric, double rc = 4.0);
+double debye_huckel_force(double distance, double charge1, double charge2,double debye_length, double dielectric, double rc = 4.0);
+
+// These functions use minimum-image distances and accumulate forces.
+// Intrachain interactions exclude bonded neighbors; interchain inputs must be distinct.
+double chain_debye_huckel_energy(const std::vector<Residue>& chain, SimulationBox box, double debye_length, double dielectric, double rc = 4.0);
+double between_chains_debye_huckel_energy(const std::vector<Residue>& first_chain, const std::vector<Residue>& second_chain, SimulationBox box, double debye_length, double dielectric, double rc = 4.0);
+void add_pair_debye_huckel_force(Residue& first, Residue& second, SimulationBox box, double debye_length, double dielectric, double rc = 4.0);
+void add_chain_debye_huckel_forces(std::vector<Residue>& chain, SimulationBox box, double debye_length, double dielectric, double rc = 4.0);
+void add_between_chains_debye_huckel_forces(std::vector<Residue>& first_chain, std::vector<Residue>& second_chain, SimulationBox box, double debye_length, double dielectric, double rc = 4.0);
+
 #endif  // FORCES_HPP
 
 
