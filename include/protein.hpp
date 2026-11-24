@@ -51,7 +51,12 @@ public:
     void initialize_positions();
 
     const std::string& get_sequence() const;
+
+//immutable getter (can only read)
     const std::vector<Residue>& get_residues() const;
+
+//mutable getter (can be changed outside the class)
+    std::vector<Residue> get_residues();
 
 
 };
