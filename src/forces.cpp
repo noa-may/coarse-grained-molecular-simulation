@@ -1,5 +1,7 @@
 #include "forces.hpp"
 
+#include <stdexcept>
+
 double ashbaugh_hatch_potential(double r, double sigma, double lambda, double rc) {
 
     // Avoid division by zero
@@ -200,6 +202,88 @@ void add_between_chains_ashbaugh_hatch_forces(std::vector<Residue>& first_chain,
     for (Residue& first : first_chain) {
         for (Residue& second : second_chain) {
             add_pair_ashbaugh_hatch_force(first, second, box);
+        }
+    }
+}
+
+// N_A e^2 / (4 pi epsilon_0), in kJ mol^-1 nm.
+double coulomb_prefactor = 138.935457644;
+
+static Eigen::Vector3d residue_position(Residue& residue) {
+    return Eigen::Vector3d(residue.position[0], residue.position[1], residue.position[2]);
+}
+
+static double residue_debye_huckel_energy(Residue& first, Residue& second, SimulationBox box, double debye_length, double dielectric, double rc) {
+    double distance = minimum_image_distance(box, residue_position(first), residue_position(second));
+    return debye_huckel_potential(distance, first.charge, second.charge, debye_length, dielectric, rc);
+}
+
+double debye_huckel_potential(double distance, double charge1, double charge2, double debye_length, double dielectric, double rc) {
+
+    if (charge1 == 0.0 || charge2 == 0.0 || distance > rc) return 0.0;
+    return coulomb_prefactor * charge1 * charge2 / dielectric * (std::exp(-distance / debye_length) / distance - std::exp(-rc / debye_length) / rc);
+}
+
+double debye_huckel_force(double distance, double charge1, double charge2, double debye_length, double dielectric, double rc) {
+
+    if (charge1 == 0.0 || charge2 == 0.0 || distance > rc) return 0.0;
+    return coulomb_prefactor * charge1 * charge2 / dielectric *
+           std::exp(-distance / debye_length) * (1.0 / (distance * distance) + 1.0 / (debye_length * distance));
+}
+
+double chain_debye_huckel_energy(std::vector<Residue>& chain, SimulationBox box, double debye_length, double dielectric, double rc) {
+
+    double energy = 0.0;
+    for (size_t i = 0; i < chain.size(); ++i) {
+        for (size_t j = i + 2; j < chain.size(); ++j) {
+            energy += residue_debye_huckel_energy(chain[i], chain[j], box, debye_length, dielectric, rc);
+        }
+    }
+    return energy;
+}
+
+double between_chains_debye_huckel_energy(std::vector<Residue>& first_chain, std::vector<Residue>& second_chain, SimulationBox box, double debye_length, double dielectric, double rc) {
+
+    double energy = 0.0;
+
+    for (size_t i = 0; i < first_chain.size(); ++i) {
+        for (size_t j = 0; j < second_chain.size(); ++j) {
+            energy += residue_debye_huckel_energy(first_chain[i], second_chain[j], box, debye_length, dielectric, rc);
+        }
+    }
+    return energy;
+}
+
+void add_pair_debye_huckel_force(Residue& first, Residue& second, SimulationBox box, double debye_length, double dielectric, double rc) {
+                                    
+    Eigen::Vector3d separation = minimum_image_vector(box, residue_position(first), residue_position(second));
+    double distance = separation.norm();
+    double magnitude = debye_huckel_force(distance, first.charge, second.charge, debye_length, dielectric, rc);
+
+    if (magnitude == 0.0) return;
+
+    Eigen::Vector3d force_on_second = magnitude * separation / distance;
+
+    for (int axis = 0; axis < 3; ++axis) {
+        first.force[axis] -= force_on_second[axis];
+        second.force[axis] += force_on_second[axis];
+    }
+}
+
+void add_chain_debye_huckel_forces(std::vector<Residue>& chain, SimulationBox box, double debye_length, double dielectric, double rc) {
+
+    for (size_t i = 0; i < chain.size(); ++i) {
+        for (size_t j = i + 2; j < chain.size(); ++j) {
+            add_pair_debye_huckel_force(chain[i], chain[j], box, debye_length, dielectric, rc);
+        }
+    }
+}
+
+void add_between_chains_debye_huckel_forces(std::vector<Residue>& first_chain, std::vector<Residue>& second_chain, SimulationBox box, double debye_length, double dielectric, double rc) {
+                                                
+    for (size_t i = 0; i < first_chain.size(); ++i) {
+        for (size_t j = 0; j < second_chain.size(); ++j) {
+            add_pair_debye_huckel_force(first_chain[i], second_chain[j], box, debye_length, dielectric, rc);
         }
     }
 }
