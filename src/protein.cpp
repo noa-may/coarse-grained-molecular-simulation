@@ -88,9 +88,14 @@ const std::string& Protein::get_sequence() const{
     return sequence;
 }
 
-
+//immutable getter (read only and cant change memember variable)
 const std::vector<Residue>& Protein::get_residues() const{
     return residues;
+}
+
+//mutable getter (can be changed outside the class)
+std::vector<Residue> get_residues(){
+     return residues;
 }
 
 
