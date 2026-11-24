@@ -110,6 +110,25 @@ void add_between_chains_debye_huckel_forces(std::vector<Residue>& first_chain, s
 //*Reset forces function to set them to 0
 void reset_forces(std::vector<Residue>& chain);
 
+/*calculate summation of forces
+Parameters:
+   protein_a
+   protein_b
+   simulation box object
+   debye length param
+   dielectric param
+   rc param
+*/
+void calculate_forces(
+    Protein& protein_A,
+    Protein& protein_B,
+    const SimulationBox& box,
+    double debye_length,
+    double dielectric,
+    double rc
+);
+
+
 #endif  // FORCES_HPP
 
 
