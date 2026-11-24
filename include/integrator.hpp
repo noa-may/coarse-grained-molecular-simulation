@@ -2,7 +2,7 @@
 
 #include "protein.hpp"
 #include "forces.hpp"
-#include"boundary.hpp"
+#include "boundary.hpp"
 
 #include <array>
 
