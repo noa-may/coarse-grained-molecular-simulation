@@ -10,12 +10,24 @@
 //for molecular dynamics simulation
 
 //acceleration is not a member variable of residue, whereas velocity and position are
-std::array<double, 3> calc_acceleration();
+//reference a residue bead that wont be modified by acceleration
+std::array<double, 3> calc_acceleration(const Residue& bead);
 
-void calc_velocity();
+//velocity will modify the velocity memeber object of the reside so we reference it not const
+//dt is the size of the timestep
+void calc_velocity(Residue& bead, double dt);
 
-void calc_half_step_velocity();
+//same as above
+void calc_half_step_velocity(Residue& bead, double dt);
 
-void calc_new_position();
+//same as above
+void calc_new_position(Residue& bead, double dt);
 
-void integration_step();
+//ref protein so we can modify them, box is constant, others are constant params
+void integration_step(
+  Protein& protein_A, 
+  Protein& protein_B, 
+  const SimulationBox& box, 
+  double dt, double debye_length, 
+  double dielectric, 
+  double rc);
