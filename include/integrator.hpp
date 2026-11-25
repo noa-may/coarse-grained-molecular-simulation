@@ -36,15 +36,15 @@ void velocity_verlet_step(
 
 //added a langevin_step to mimic CALVADOS which uses a thermostat for the reaction
 void langevin_stop(
-Protein& protein_A,
-Protein&, protein_B,
-const SimulationBox& box,
-double dt,
-double debye_length,
-double dielectric, 
-double rc,
-double temperature, 
-double friction,
-std::mt19937& rng //mt199937 creates pseudorandom unsigned integers, uniform distribution
-std::normal_distribution<double>& normal // we need a random sample from a norm dist for the langevin equation
+  Protein& protein_A,
+  Protein&, protein_B,
+  const SimulationBox& box,
+  double dt,
+  double debye_length,
+  double dielectric, 
+  double rc,
+  double temperature, 
+  double friction,
+  std::mt19937& rng //mt199937 creates pseudorandom unsigned integers, uniform distribution
+  std::normal_distribution<double>& normal // we need a random sample from a norm dist for the langevin equation
 );
