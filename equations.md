@@ -78,39 +78,39 @@ The CALVADOS package used the Langevin integrator to incorporate temperature and
 
 The half step velocity is defined as:
 
-\mathbf{v}\left(t+\frac{\Delta t}{2}\right)
-=\mathbf{v}(t)+\frac{\Delta t}{2}\mathbf{a}(t)
+$\mathbf{v}\left(t+\frac{\Delta t}{2}\right)
+=\mathbf{v}(t)+\frac{\Delta t}{2}\mathbf{a}(t)$
 
 This is then used to calculate the new position of the molecule:
 
-\mathbf{r}(t+\Delta t)
-=\mathbf{r}(t)+\Delta t\,\mathbf{v}\left(t+\frac{\Delta t}{2}\right)
+$$\mathbf{r}(t+\Delta t)
+=\mathbf{r}(t)+\Delta t\,\mathbf{v}\left(t+\frac{\Delta t}{2}\right)$$
 
 Acceleration is a function of Force:
 
-\mathbf{a}(\mathbf{F})=\frac{\mathbf{F}}{m}
+$$\mathbf{a}(\mathbf{F})=\frac{\mathbf{F}}{m}$$
 
 While Force is a function of position: 
 
-\mathbf{F}(\mathbf{r})=-\nabla_{\mathbf{r}}U(\mathbf{r})
+$$\mathbf{F}(\mathbf{r})=-\nabla_{\mathbf{r}}U(\mathbf{r})$$
 
-\mathbf{F}_i(\mathbf{r})=
+$$\mathbf{F}_i(\mathbf{r})=
 -\nabla_{\mathbf{r}_i}
 \left[
 U_{\mathrm{bond}}(\mathbf{r})
 +U_{\mathrm{AH}}(\mathbf{r})
 +U_{\mathrm{DH}}(\mathbf{r})
-\right]
+\right]$$
 
 Therefore updating the positions updates the potential energy, which updates the force, which updates the acceleration:
 
-\mathbf{a}(t+\Delta t)=\frac{\mathbf{F}(t+\Delta t)}{m}
+$$\mathbf{a}(t+\Delta t)=\frac{\mathbf{F}(t+\Delta t)}{m}$$
 
 Lastly, we can update the velocity using the new acceleration:
 
-\mathbf{v}(t+\Delta t)
+$$\mathbf{v}(t+\Delta t)
 =\mathbf{v}\left(t+\frac{\Delta t}{2}\right)
-+\frac{\Delta t}{2}\mathbf{a}(t+\Delta t)
++\frac{\Delta t}{2}\mathbf{a}(t+\Delta t)$$
 
 The loop is position -> force -> acceleration -> velocity -> position -> repeat.
 
