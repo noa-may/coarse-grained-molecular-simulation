@@ -116,4 +116,24 @@ The loop is position -> force -> acceleration -> velocity -> position -> repeat.
 
 #### Langevin Integrator
 
+The langevin integrator is another numerical integration method for simulating molecular dynamics. The difference is that it includes temperature and friction in its calculation, to model the interactions between a particle and its thermal environment.
+
+This is done by random thermal noise, which represents random collisions between solvent molecules and the particle. This is achieved using a random number generator (uniform distribution) that is then used to grab a value from a normal distribution, creating a gaussian distribution for the random particle collisions.
+
+While velocity verlet uses the integration of Newton's motion equation:
+
+$$m_i\frac{d\mathbf{v}_i}{dt}
+=\mathbf{F}_i(\mathbf{r})$$
+
+The Langevin integrator works on the Langevin equation:
+
+$$m_i\frac{d\mathbf{v}_i}{dt}
+=
+\underbrace{\mathbf{F}_i(\mathbf{r})}_{\text{Deterministic force}}
+-
+\underbrace{\gamma m_i\mathbf{v}_i}_{\text{Friction}}
++
+\underbrace{\mathbf{R}_i(t)}_{\text{Random thermal force}}$$
+
+where $$i$$ is the particle of interest, $$gamma$$ is the friction coefficient (inverse time), m is the mass, R is the stochastic thermal force, and t is the current time step.
 
