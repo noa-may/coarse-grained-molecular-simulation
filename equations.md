@@ -135,7 +135,7 @@ $$
 
 The Langevin integrator works on the Langevin equation:
 
-$$
+```math
 m_i \frac{d\mathbf{v}_i}{dt}
 =
 \underbrace{\mathbf{F}_i(\mathbf{r})}_{\text{Deterministic force}}
@@ -143,7 +143,7 @@ m_i \frac{d\mathbf{v}_i}{dt}
 \underbrace{\gamma m_i \mathbf{v}_i}_{\text{Friction}}
 +
 \underbrace{\mathbf{R}_i(t)}_{\text{Random thermal force}}
-$$
+```
 
 where $i$ is the particle of interest, $\gamma$ is the friction 
 coefficient (inverse time), $m_i$ is the particle mass, 
