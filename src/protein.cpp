@@ -71,6 +71,40 @@ std::ifstream file(filepath);
     parameters = std::move(loaded_parameters);
 
 }
+
+//calc acceleration-----------------
+std::array<double, 3> Residue::calc_acceleration() const {
+    std::array<double, 3> acceleration;
+
+    for (int i = 0; i < 3; i++) {
+        acceleration[i] = force[i] / mass;
+    }
+
+    return acceleration;
+}
+
+//calc velocity-----------------
+void Residue::calc_velocity(double dt) {
+    std::array<double, 3> acceleration = calc_acceleration();
+
+    for (int i = 0; i < 3; i++) {
+        velocity[i] += dt * acceleration[i];
+    }
+}
+
+//calc half velocity-----------------
+void Residue::calc_half_step_velocity(double dt) {
+    calc_velocity(0.5 * dt);
+}
+
+//calc new pos-----------------
+void Residue::calc_new_position(double dt) {
+    for (int i = 0; i < 3; i++) {
+        position[i] += dt * velocity[i];
+    }
+}
+
+
 //protein member functions-------------------------------------------
 void Protein::initialize_positions(){
   
