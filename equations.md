@@ -149,3 +149,66 @@ where $i$ is the particle of interest, $\gamma$ is the friction
 coefficient (inverse time), $m_i$ is the particle mass, 
 $\mathbf{R}_i(t)$ is the stochastic thermal force, and $t$ is the 
 current simulation time.
+
+Instead of explicitly simulating thousands of water molecules to act on our residues, we approximate the effects using friction and random thermal force. 
+
+The deterministic force above is the summation of forces calculated by our program, Ashbaugh-Hatch, Debye-Huckel, and harmonic bond forces. The friction force comes from the mass of the particle and its current velocity, with a friction coefficient that is decided by the user, and can be changed. Although, a hypothetical friction coefficient can be determined by Stokes' law, we will not be implementing that in the program currently. This has been chosen so we can update the friction coefficient as a simulation parameter. 
+
+The random thermal forces come from random collisions with solvent particles, which transfers energy in the crash. See equation below:
+
+```math
+\mathbf{R}_i =
+\underbrace{\sqrt{\frac{2\gamma m_i k_B T}{\Delta t}}}_{\text{Force scaling factor}}
+\underbrace{\boldsymbol{\xi}_i}_{\text{Random vector}}
+```
+
+where:
+
+- $\gamma$ is the friction coefficient.
+- $m_i$ is the mass of particle $i$.
+- $k_B$ is the Boltzmann constant.
+- $T$ is the target simulation temperature.
+- $\Delta t$ is the integration time step.
+- $\boldsymbol{\xi}_i$ is a dimensionless random vector.
+
+The random vector determines the direction and relative magnitude 
+of the random thermal force. It consists of three independently 
+sampled values, one for each Cartesian direction:
+
+```math
+\boldsymbol{\xi}_i =
+\begin{bmatrix}
+\xi_{i,x} \\
+\xi_{i,y} \\
+\xi_{i,z}
+\end{bmatrix}
+```
+
+Each component is sampled from a standard normal (Gaussian) 
+distribution with a mean of 0 and a standard deviation of 1:
+
+```math
+\xi_{i,\alpha} \sim \mathcal{N}(0,1),
+\quad \alpha \in \{x,y,z\}
+```
+
+Although the Gaussian distribution has no explicit upper or lower 
+bounds, approximately 99.73% of sampled values fall between -3 and +3.
+
+The random vector is then multiplied by the physical force scaling 
+factor to obtain the random thermal force:
+
+```math
+\mathbf{R}_i =
+\sqrt{\frac{2\gamma m_i k_B T}{\Delta t}}
+\begin{bmatrix}
+\xi_{i,x} \\
+\xi_{i,y} \\
+\xi_{i,z}
+\end{bmatrix}
+```
+
+A new random vector is generated for every particle at every time 
+step to simulate the constantly changing thermal environment.
+
+Looking at the numerator, several phsyical properties are captured here. Higher temperature creates stronger thermal fluctuations, higher friction creates more thermal fluctuations, and higher mass can create larger random forces.
