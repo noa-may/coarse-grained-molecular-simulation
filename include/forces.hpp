@@ -1,6 +1,3 @@
-#ifndef FORCES_HPP
-#define FORCES_HPP
-
 #include <Eigen/Dense>
 #include <cmath>
 #include <vector>
@@ -128,7 +125,19 @@ void calculate_forces(
     double rc
 );
 
+//langevin integrator helper functions
+//friction force acting opposite to the velocity.
+std::array<double, 3> calc_friction_force(
+    const Residue& bead,
+    double friction
+);
 
-#endif  // FORCES_HPP
-
-
+//stochastic thermal force.
+std::array<double, 3> calc_random_force(
+    const Residue& bead,
+    double temperature,
+    double friction,
+    double dt,
+    std::mt19937& rng,
+    std::normal_distribution<double>& normal
+);
