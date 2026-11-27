@@ -342,3 +342,43 @@ void calculate_forces(
         debye_length, dielectric, rc
     );
 }
+
+//langevin integrator helper functions
+//friction force acting opposite to the velocity.
+std::array<double, 3> calc_friction_force(
+    const Residue& bead,
+    double friction
+){
+    std::array<double, 3> friction_force;
+
+    for (int i = 0; i < 3; i++){
+        friction_force[i] = bead.mass * bead.velocity[i] * (-friction);
+    }
+
+    return friction_force;
+    
+}
+
+//stochastic thermal force.
+std::array<double, 3> calc_random_force(
+    const Residue& bead,
+    double temperature,
+    double friction,
+    double dt,
+    std::mt19937& rng,
+    std::normal_distribution<double>& normal
+){
+
+    std::array<double, 3> random_force;
+
+    //constant kJ / mol*K
+    double kB = 0.008314462618;
+
+    double term_1 = std::sqrt((2.0 * friction * bead.mass * kB * temperature) / dt);
+
+    for (int i = 0; i < 3 ; i++){
+        random_force[i] = term_1 * normal(rng); //inputting the random number into the normal dist
+    }
+    return random_force;
+}
+
