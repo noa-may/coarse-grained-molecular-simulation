@@ -1,6 +1,8 @@
 #include "forces.hpp"
 
 #include <stdexcept>
+#include <random>
+#include <array>
 
 //resets the forces of a residue chain / sequence to 0
 void reset_forces(std::vector<Residue>& chain) {
