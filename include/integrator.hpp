@@ -48,3 +48,20 @@ void langevin_step(
   std::mt19937& rng, //mt199937 creates pseudorandom unsigned integers, uniform distribution
   std::normal_distribution<double>& normal // we need a random sample from a norm dist for the langevin equation
 );
+
+//langevin integrator helper functions
+//friction force acting opposite to the velocity.
+std::array<double, 3> calc_friction_force(
+    const Residue& bead,
+    double friction
+);
+
+//stochastic thermal force.
+std::array<double, 3> calc_random_force(
+    const Residue& bead,
+    double temperature,
+    double friction,
+    double dt,
+    std::mt19937& rng,
+    std::normal_distribution<double>& normal
+);
