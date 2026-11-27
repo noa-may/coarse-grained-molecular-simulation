@@ -37,6 +37,15 @@ struct Residue {
     static std::unordered_map<char, Residue> parameters;
     static void load_parameters(const std::string& filepath);
 
+    //moving position, velocity, and acceleration functions to residue struct
+    std::array<double, 3> calc_acceleration() const;
+    
+    void calc_velocity(double dt);
+    
+    void calc_half_step_velocity(double dt);
+    
+    void calc_new_position(double dt);
+
 };
 
 //Protein Class---------------------------------------------------
