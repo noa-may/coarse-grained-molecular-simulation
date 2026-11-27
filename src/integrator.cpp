@@ -19,17 +19,38 @@ void integration_step(
   std::vector<Residue>& chain_A = protein_A.get_residues();
   std::vector<Residue>& chain_B = protein_B.get_residues();
 
-  //calculate acceleration with the force and mass
+  //calc initial forces
+  calculate_forces(
+        protein_A, protein_B, box,
+        debye_length, dielectric, rc
+  );
 
   //update the half step velocity
+  for (Residue& bead : chain_A) {
+      bead.calc_half_step_velocity(dt);
+      bead.calc_new_position(dt);
+  }
 
   //update the positions using velocity
+  for (Residue& bead : chain_B) {
+      bead.calc_half_step_velocity(dt);
+      bead.calc_new_position(dt);
+  }
 
   //apply boundary conditions
+  // TODO: wrap each residue's position
 
   //recalculate forces and acceleration (new positions)
+  calculate_forces(
+      protein_A, protein_B, box,
+      debye_length, dielectric, rc
+  );
 
   //recalculate velocity
-  
-
-};
+  for (Residue& bead : chain_A) {
+      bead.calc_half_step_velocity(dt);
+  }
+  for (Residue& bead : chain_B) {
+      bead.calc_half_step_velocity(dt);
+  }
+}
