@@ -22,7 +22,7 @@ add_library(common INTERFACE)
 
 target_link_libraries(common INTERFACE
     Eigen3::Eigen
-    ${ARMADILLO_INCLUDE_DIRS}
+    ${ARMADILLO_LIBRARIES}
     nlohmann_json::nlohmann_json
     HDF5::HDF5
     chemfiles
