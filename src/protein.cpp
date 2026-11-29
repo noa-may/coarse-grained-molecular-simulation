@@ -134,7 +134,7 @@ std::vector<Residue>& Protein::get_residues(){
 
 
 //protein object constructor--------------------------------
-Protein::Protein(const std::string& input_sequence)
+Protein::Protein(const std::string& input_sequence, const std::array<double, 3>& origin)
     : sequence(input_sequence) //inits the member variable sequence using the input argument
 {
     for (char amino_acid : input_sequence){
@@ -142,5 +142,5 @@ Protein::Protein(const std::string& input_sequence)
         residues.push_back(residue);
     }
 
-    initialize_positions();
+    initialize_positions(origin);
 }
