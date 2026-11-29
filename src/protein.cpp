@@ -106,13 +106,13 @@ void Residue::calc_new_position(double dt) {
 
 
 //protein member functions-------------------------------------------
-void Protein::initialize_positions(){
+void Protein::initialize_positions(const std::array<double, 3>& origin){
   
     //x position (y and z will be 0 in {x, 0, 0})
-    double x = 0.0;
+    double x = origin[0];
 
     for (Residue& residue : residues){
-        residue.position = {x, 0.0, 0.0};
+        residue.position = {x, origin[1], origin[2]};
 
         x += residue.bond_len;
     }
