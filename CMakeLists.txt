@@ -55,3 +55,21 @@ add_executable(grp-group2
 
 # Add include directory so compiler can find .hpp files
 target_include_directories(grp-group2 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+# Integrator unit tests
+enable_testing()
+
+add_executable(test_integrator
+    tests/test_integrator.cpp
+    src/protein.cpp
+    src/integrator.cpp
+    src/forces.cpp
+    src/utils.cpp
+    src/boundary.cpp
+)
+
+target_include_directories(test_integrator PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+add_test(NAME velocity_verlet COMMAND test_integrator)

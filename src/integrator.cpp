@@ -1,10 +1,10 @@
 #include "integrator.hpp"
-#include "forces.hpp"
+#include "utils.hpp"
 
 //VELOCITY VERLET
 
 //ref protein so we can modify them, box is constant, others are constant params
-void integration_step(
+void velocity_verlet_step(
   Protein& protein_A, 
   Protein& protein_B, 
   const SimulationBox& box, 
@@ -26,25 +26,14 @@ void integration_step(
   for (Residue& bead : chain_A) {
       bead.calc_half_step_velocity(dt);
       bead.calc_new_position(dt);
+      wrap_position(bead.position, box);
   }
 
   //update the positions using velocity
   for (Residue& bead : chain_B) {
       bead.calc_half_step_velocity(dt);
       bead.calc_new_position(dt);
-  }
-
-  //apply boundary conditions
-  for (Residue& bead : chain_A) {
-    bead.calc_half_step_velocity(dt);
-    bead.calc_new_position(dt);
-    wrap_position(bead.position, box);
-  }
-
-    for (Residue& bead : chain_B) {
-    bead.calc_half_step_velocity(dt);
-    bead.calc_new_position(dt);
-    wrap_position(bead.position, box);
+      wrap_position(bead.position, box);
   }
 
   //recalculate forces and acceleration (new positions)

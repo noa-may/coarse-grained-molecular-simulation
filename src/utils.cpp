@@ -5,6 +5,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <unordered_map>
+#include <cmath>
 
 // //sequence input and output
 // def read_fasta(const std::string& filepath);
@@ -59,7 +60,8 @@ void wrap_position(
     std::array<double, 3>& position,
     const SimulationBox& box
 ) {
-    position[0] -= box.Lx * std::floor(position[0] / box.Lx);
-    position[1] -= box.Ly * std::floor(position[1] / box.Ly);
-    position[2] -= box.Lz * std::floor(position[2] / box.Lz);
+    for (int i = 0; i < 3; i++) {
+        position[i] -= box.box_lengths[i] *
+            std::floor(position[i] / box.box_lengths[i]);
+    }
 }

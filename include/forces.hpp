@@ -1,10 +1,14 @@
 #include <Eigen/Dense>
 #include <cmath>
 #include <vector>
+#include <random>
+
+
 #include "boundary.hpp"
 #include "utils.hpp"
 #include "protein.hpp"
 
+#pragma once
 
 /*
  Force field calculations for CALVADOS simulations.

@@ -39,11 +39,8 @@ struct Residue {
 
     //moving position, velocity, and acceleration functions to residue struct
     std::array<double, 3> calc_acceleration() const;
-    
     void calc_velocity(double dt);
-    
     void calc_half_step_velocity(double dt);
-    
     void calc_new_position(double dt);
 
 };
@@ -53,12 +50,11 @@ class Protein{
 private: 
     std::string sequence;
     std::vector<Residue> residues;
-    const std::array<double, 3>& origin = {0.0, 0.0, 0.0}
 
 public:
-    Protein(const std::string& sequence, const std::array<double, 3>& origin);
+    Protein(const std::string& sequence, const std::array<double, 3>& origin = {0.0, 0.0, 0.0});
 
-    void initialize_positions(std::array<double, 3>& origin);
+    void initialize_positions(const std::array<double, 3>& origin);
 
     const std::string& get_sequence() const;
 
