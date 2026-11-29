@@ -12,9 +12,6 @@ void integration_step(
   double dielectric, 
   double rc){
 
-  //calculate initial forces acting on the residues (sum of all forces on each bead)
-  sum_forces = calculate_forces(protein_A, protein_B, box, debye_length, dielectric, rc);
-
   //declare the residue chain sequence of each protein
   std::vector<Residue>& chain_A = protein_A.get_residues();
   std::vector<Residue>& chain_B = protein_B.get_residues();
@@ -38,7 +35,17 @@ void integration_step(
   }
 
   //apply boundary conditions
-  // TODO: wrap each residue's position
+  for (Residue& bead : chain_A) {
+    bead.calc_half_step_velocity(dt);
+    bead.calc_new_position(dt);
+    wrap_position(bead.position, box);
+  }
+
+    for (Residue& bead : chain_B) {
+    bead.calc_half_step_velocity(dt);
+    bead.calc_new_position(dt);
+    wrap_position(bead.position, box);
+  }
 
   //recalculate forces and acceleration (new positions)
   calculate_forces(
