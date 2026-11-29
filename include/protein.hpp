@@ -56,7 +56,7 @@ private:
     const std::array<double, 3>& origin = {0.0, 0.0, 0.0}
 
 public:
-    Protein(const std::string& sequence);
+    Protein(const std::string& sequence, const std::array<double, 3>& origin);
 
     void initialize_positions(std::array<double, 3>& origin);
 
