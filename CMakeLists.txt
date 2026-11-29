@@ -13,7 +13,7 @@ find_package(nlohmann_json REQUIRED)
 find_package(HDF5 REQUIRED)
 find_package(HighFive REQUIRED)
 find_package(Armadillo REQUIRED)
-find_package(Eigen3 3.4 REQUIRED NO_MODULE)
+find_package(Eigen3 REQUIRED NO_MODULE)
 find_package(BLAS REQUIRED)
 find_package(LAPACK REQUIRED)
 find_package(chemfiles REQUIRED)
@@ -22,10 +22,14 @@ add_library(common INTERFACE)
 
 target_link_libraries(common INTERFACE
     Eigen3::Eigen
-    armadillo
+    ${ARMADILLO_INCLUDE_DIRS}
     nlohmann_json::nlohmann_json
     HDF5::HDF5
     chemfiles
+)
+
+target_include_directories(common INTERFACE
+    ${ARMADILLO_INCLUDE_DIRS}
 )
 
 target_compile_definitions(common INTERFACE 
