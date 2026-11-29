@@ -76,6 +76,6 @@ Eigen::Vector3d minimum_image_vector(SimulationBox box, Eigen::Vector3d pos1, Ei
 
 //wrap position function for the integration loop
 void wrap_position(
-    Eigen::Vector3d& position,
+    std::array<double, 3>& position,
     const SimulationBox& box
 );
