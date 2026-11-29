@@ -53,11 +53,12 @@ class Protein{
 private: 
     std::string sequence;
     std::vector<Residue> residues;
+    const std::array<double, 3>& origin = {0.0, 0.0, 0.0}
 
 public:
     Protein(const std::string& sequence);
 
-    void initialize_positions();
+    void initialize_positions(std::array<double, 3>& origin);
 
     const std::string& get_sequence() const;
 
