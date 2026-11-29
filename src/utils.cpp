@@ -53,3 +53,13 @@ double minimum_image_distance(SimulationBox box, Eigen::Vector3d pos1, Eigen::Ve
 Eigen::Vector3d minimum_image_vector(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vector3d pos2) {
     return apply_periodic_boundary_conditions(box, pos1, pos2); // Separation vector with minimum image convention applied
 }
+
+//wrap position function for the integration loop
+void wrap_position(
+    Eigen::Vector3d& position,
+    const SimulationBox& box
+) {
+    position[0] -= box.Lx * std::floor(position[0] / box.Lx);
+    position[1] -= box.Ly * std::floor(position[1] / box.Ly);
+    position[2] -= box.Lz * std::floor(position[2] / box.Lz);
+}
