@@ -3,9 +3,6 @@
 
 //these are modelled after the calvados functions
 
-//#ifndef UTILS_HPP
-//#define UTILS_HPP
-
 #pragma once
 
 #include <string>
@@ -77,4 +74,8 @@ double minimum_image_distance(SimulationBox box, Eigen::Vector3d pos1, Eigen::Ve
 */
 Eigen::Vector3d minimum_image_vector(SimulationBox box, Eigen::Vector3d pos1, Eigen::Vector3d pos2);
 
-//#endif  // UTILS_HPP
+//wrap position function for the integration loop
+void wrap_position(
+    Eigen::Vector3d& position,
+    const SimulationBox& box
+);
