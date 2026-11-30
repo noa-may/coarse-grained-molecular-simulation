@@ -212,3 +212,184 @@ A new random vector is generated for every particle at every time
 step to simulate the constantly changing thermal environment.
 
 Looking at the numerator, several phsyical properties are captured here. Higher temperature creates stronger thermal fluctuations, higher friction creates more thermal fluctuations, and higher mass can create larger random forces.
+
+To acheive this, the Ornstein-Uhlenbeck Update equation was used for the new velocity of a particle.
+
+The frictional and stochastic contributions to the Langevin equation 
+can be integrated analytically over a timestep $\Delta t$. 
+This produces the following velocity update:
+
+$$
+\boxed{
+\mathbf{v}_i^{\text{new}}
+=
+c\mathbf{v}_i^{\text{old}}
++
+\sigma_i\mathbf{R}_i
+}
+$$
+
+where the damping coefficient is
+
+$$
+c = e^{-\gamma\Delta t}
+$$
+
+and the thermal noise amplitude is
+
+$$
+\sigma_i =
+\sqrt{\frac{k_B T}{m_i}(1-c^2)}
+$$
+
+Substituting these expressions gives the complete thermostat equation:
+
+$$
+\boxed{
+\mathbf{v}_i^{\text{new}}
+=
+e^{-\gamma\Delta t}\mathbf{v}_i^{\text{old}}
++
+\sqrt{
+    \frac{k_B T}{m_i}
+    \left(1-e^{-2\gamma\Delta t}\right)
+}
+\mathbf{R}_i
+}
+$$
+
+Integration Resources (https://docs.openmm.org/latest/userguide/theory/04_integrators.html)
+
+### BAOAB Langevin Integration Scheme
+
+To incorporate the deterministic forces, friction, and random thermal 
+fluctuations into our integration step, we will be using the BAOAB 
+integration scheme. This method separates the Langevin equation into 
+three different operations:
+
+- B: Updating the velocity based on deterministic forces.
+- A: Updating the position based on the current velocity.
+- O: Updating the velocity based on friction and random thermal 
+  fluctuations using the Ornstein-Uhlenbeck equation described above.
+
+Instead of calculating all three contributions to the Langevin equation 
+at once, we perform these operations separately in a specific order.
+
+The BAOAB integration scheme consists of five steps:
+
+#### Step 1: B (Half-step velocity update)
+
+Similar to our velocity Verlet integrator, we first update the velocity 
+of the particle over half of the integration time step using the 
+deterministic forces acting on the particle.
+
+$$
+\mathbf{v}_i^{(1)}
+=
+\mathbf{v}_i(t)
++
+\frac{\Delta t}{2m_i}\mathbf{F}_i(\mathbf{r}(t))
+$$
+
+#### Step 2: A (Half-step position update)
+
+Using the new velocity calculated above, we update the position of 
+the particle over half of the integration time step.
+
+$$
+\mathbf{r}_i^{(1)}
+=
+\mathbf{r}_i(t)
++
+\frac{\Delta t}{2}\mathbf{v}_i^{(1)}
+$$
+
+#### Step 3: O (Ornstein-Uhlenbeck thermostat update)
+
+At this point, we introduce the effects of the solvent on our particles. 
+The velocity of each particle is updated based on its current velocity, 
+the friction coefficient, the target simulation temperature, and a 
+randomly generated vector.
+
+$$
+\mathbf{v}_i^{(2)}
+=
+e^{-\gamma\Delta t}\mathbf{v}_i^{(1)}
++
+\sqrt{
+    \frac{k_B T}{m_i}
+    \left(1-e^{-2\gamma\Delta t}\right)
+}
+\boldsymbol{\xi}_i
+$$
+
+Unlike the previous two steps, the thermostat is applied over the 
+entire integration time step.
+
+The friction term reduces the velocity of the particle, while the 
+random thermal term can increase or decrease the velocity depending 
+on the randomly sampled values. Together, these terms allow the 
+system to exchange energy with its surrounding thermal environment.
+
+Since both friction and random thermal fluctuations are accounted 
+for in this equation, we do not need to explicitly calculate and add 
+these forces to our deterministic force calculations.
+
+#### Step 4: A (Second half-step position update)
+
+Now that the velocity of the particle has been updated by the 
+thermostat, we use this new velocity to update the position of 
+the particle over the remaining half of the integration time step.
+
+$$
+\mathbf{r}_i(t+\Delta t)
+=
+\mathbf{r}_i^{(1)}
++
+\frac{\Delta t}{2}\mathbf{v}_i^{(2)}
+$$
+
+Once the positions of our particles have been updated, we apply 
+periodic boundary conditions to ensure that the particles remain 
+within our simulation box.
+
+#### Step 5: B (Second half-step velocity update)
+
+Since the positions of our particles have changed, the deterministic 
+forces acting on our particles have also potentially changed. We 
+therefore need to recalculate the Ashbaugh-Hatch, Debye-Huckel, 
+and harmonic bond forces using the new positions of all particles.
+
+$$
+\mathbf{F}_i(t+\Delta t)
+=
+\mathbf{F}_i(\mathbf{r}(t+\Delta t))
+$$
+
+Using these newly calculated forces, we perform the remaining 
+half-step velocity update.
+
+$$
+\mathbf{v}_i(t+\Delta t)
+=
+\mathbf{v}_i^{(2)}
++
+\frac{\Delta t}{2m_i}
+\mathbf{F}_i(t+\Delta t)
+$$
+
+This completes one full integration time step of the BAOAB 
+Langevin integrator.
+
+The process is then repeated for every time step of our simulation, 
+with a new random vector generated for every particle at every 
+time step.
+
+One benefit of using the BAOAB integration scheme is that if we set 
+our friction coefficient to zero, both the frictional and stochastic 
+contributions disappear, and the integration scheme reduces to 
+our velocity Verlet integrator. This will also allow us to test 
+our Langevin integrator against our existing velocity Verlet 
+implementation.
+
+[Leimkuhler and Matthews (2013): Robust and efficient configurational molecular sampling via Langevin dynamics](https://doi.org/10.1063/1.4802990)
