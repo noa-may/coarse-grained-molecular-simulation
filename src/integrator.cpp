@@ -1,6 +1,8 @@
 #include "integrator.hpp"
 #include "utils.hpp"
 
+#include <cmath>
+
 //VELOCITY VERLET
 
 //ref protein so we can modify them, box is constant, others are constant params
