@@ -259,7 +259,6 @@ e^{-\gamma\Delta t}\mathbf{v}_i^{\text{old}}
 $$
 
 Integration Resources (https://docs.openmm.org/latest/userguide/theory/04_integrators.html)
-
 ### BAOAB Langevin Integration Scheme
 
 To incorporate the deterministic forces, friction, and random thermal 
@@ -267,9 +266,9 @@ fluctuations into our integration step, we will be using the BAOAB
 integration scheme. This method separates the Langevin equation into 
 three different operations:
 
-- B: Updating the velocity based on deterministic forces.
-- A: Updating the position based on the current velocity.
-- O: Updating the velocity based on friction and random thermal 
+- **B:** Updating the velocity based on deterministic forces.
+- **A:** Updating the position based on the current velocity.
+- **O:** Updating the velocity based on friction and random thermal 
   fluctuations using the Ornstein-Uhlenbeck equation described above.
 
 Instead of calculating all three contributions to the Langevin equation 
@@ -283,26 +282,26 @@ Similar to our velocity Verlet integrator, we first update the velocity
 of the particle over half of the integration time step using the 
 deterministic forces acting on the particle.
 
-$$
+```math
 \mathbf{v}_i^{(1)}
 =
 \mathbf{v}_i(t)
 +
 \frac{\Delta t}{2m_i}\mathbf{F}_i(\mathbf{r}(t))
-$$
+```
 
 #### Step 2: A (Half-step position update)
 
 Using the new velocity calculated above, we update the position of 
 the particle over half of the integration time step.
 
-$$
+```math
 \mathbf{r}_i^{(1)}
 =
 \mathbf{r}_i(t)
 +
 \frac{\Delta t}{2}\mathbf{v}_i^{(1)}
-$$
+```
 
 #### Step 3: O (Ornstein-Uhlenbeck thermostat update)
 
@@ -311,7 +310,7 @@ The velocity of each particle is updated based on its current velocity,
 the friction coefficient, the target simulation temperature, and a 
 randomly generated vector.
 
-$$
+```math
 \mathbf{v}_i^{(2)}
 =
 e^{-\gamma\Delta t}\mathbf{v}_i^{(1)}
@@ -321,7 +320,7 @@ e^{-\gamma\Delta t}\mathbf{v}_i^{(1)}
     \left(1-e^{-2\gamma\Delta t}\right)
 }
 \boldsymbol{\xi}_i
-$$
+```
 
 Unlike the previous two steps, the thermostat is applied over the 
 entire integration time step.
@@ -341,13 +340,13 @@ Now that the velocity of the particle has been updated by the
 thermostat, we use this new velocity to update the position of 
 the particle over the remaining half of the integration time step.
 
-$$
+```math
 \mathbf{r}_i(t+\Delta t)
 =
 \mathbf{r}_i^{(1)}
 +
 \frac{\Delta t}{2}\mathbf{v}_i^{(2)}
-$$
+```
 
 Once the positions of our particles have been updated, we apply 
 periodic boundary conditions to ensure that the particles remain 
@@ -360,23 +359,23 @@ forces acting on our particles have also potentially changed. We
 therefore need to recalculate the Ashbaugh-Hatch, Debye-Huckel, 
 and harmonic bond forces using the new positions of all particles.
 
-$$
+```math
 \mathbf{F}_i(t+\Delta t)
 =
 \mathbf{F}_i(\mathbf{r}(t+\Delta t))
-$$
+```
 
 Using these newly calculated forces, we perform the remaining 
 half-step velocity update.
 
-$$
+```math
 \mathbf{v}_i(t+\Delta t)
 =
 \mathbf{v}_i^{(2)}
 +
 \frac{\Delta t}{2m_i}
 \mathbf{F}_i(t+\Delta t)
-$$
+```
 
 This completes one full integration time step of the BAOAB 
 Langevin integrator.
