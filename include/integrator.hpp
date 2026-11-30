@@ -36,3 +36,13 @@ void langevin_step(
   std::normal_distribution<double>& normal // we need a random sample from a norm dist for the langevin equation
 );
 
+//helper function for langevin, we need a thermostat function which follows the Ornstein Uhlenbeck equation (see equations)
+void apply_thermostat(
+    Residue& bead,
+    double temperature,
+    double friction,
+    double dt,
+    std::mt19937& rng,
+    std::normal_distribution<double>& normal
+);
+
