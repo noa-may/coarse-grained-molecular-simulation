@@ -142,5 +142,11 @@ Protein::Protein(const std::string& input_sequence, const std::array<double, 3>&
         residues.push_back(residue);
     }
 
+   //apply N-terminal and C-terminal charge corrections
+    if (!residues.empty()) {
+        residues.front().charge += 1.0;
+        residues.back().charge -= 1.0;
+    }
+
     initialize_positions(origin);
 }
