@@ -392,3 +392,10 @@ our Langevin integrator against our existing velocity Verlet
 implementation.
 
 [Leimkuhler and Matthews (2013): Robust and efficient configurational molecular sampling via Langevin dynamics](https://doi.org/10.1063/1.4802990)
+
+# Center of Mass Distance
+This is the distance of the center of each protein from the other, given the mass of each protein.
+
+
+
+# Radial Distance
