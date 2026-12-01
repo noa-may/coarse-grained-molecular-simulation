@@ -32,6 +32,26 @@ int main() {
     std::cout << "D force from the energy slope: " << chain_slope_force << " kJ/mol/nm" << std::endl;
     assert(std::abs(chain_slope_force - chain[2].force[0]) < 1e-6);
 
+    // between two chains: K-A and D-A, the two A beads far away
+    Protein lysine_alanine("KA");
+    Protein aspartate_alanine("DA");
+    std::vector<Residue> first_chain = lysine_alanine.get_residues();
+    std::vector<Residue> second_chain = aspartate_alanine.get_residues();
+    first_chain[0].position = {0.00, 0.0, 0.0};
+    first_chain[1].position = {0.00, 5.0, 0.0};
+    second_chain[0].position = {0.72, 0.0, 0.0};
+    second_chain[1].position = {0.72, 10.0, 0.0};
+    add_between_chains_debye_huckel_forces(first_chain, second_chain, box, debye_length, dielectric);
+    std::cout << "between chains x forces on K and D: " << first_chain[0].force[0] << ", " << second_chain[0].force[0] << " kJ/mol/nm" << std::endl;
+    assert(std::abs(first_chain[0].force[0] + second_chain[0].force[0]) < 1e-12);
+
+    double between_energy_after = debye_huckel_potential(0.72 + step, first_chain[0].charge, second_chain[0].charge, debye_length, dielectric);
+    double between_energy_before = debye_huckel_potential(0.72 - step, first_chain[0].charge, second_chain[0].charge, debye_length, dielectric);
+    double between_slope_force = -(between_energy_after - between_energy_before) / (2.0 * step);
+    std::cout << "D force from the energy slope: " << between_slope_force << " kJ/mol/nm" << std::endl;
+    assert(std::abs(between_slope_force - second_chain[0].force[0]) < 1e-6);
+
+
     std::cout << "All Debye-Huckel force tests passed!" << std::endl;
     return 0;
 }
