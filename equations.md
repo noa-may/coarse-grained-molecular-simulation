@@ -152,7 +152,7 @@ current simulation time.
 
 Instead of explicitly simulating thousands of water molecules to act on our residues, we approximate the effects using friction and random thermal force. 
 
-The deterministic force above is the summation of forces calculated by our program, Ashbaugh-Hatch, Debye-Huckel, and harmonic bond forces. The friction force comes from the mass of the particle and its current velocity, with a friction coefficient that is decided by the user, and can be changed. Although, a hypothetical friction coefficient can be determined by Stokes' law, we will not be implementing that in the program currently. This has been chosen so we can update the friction coefficient as a simulation parameter. 
+The deterministic force above is the summation of forces calculated by our program, Ashbaugh-Hatch, Debye-Huckel, and harmonic bond forces. The friction force comes from the mass of the particle and its current velocity, with a friction coefficient that is decided by the user, and can be changed. Although, a hypothetical friction coefficient can be determined by Stokes' law, we will not be implementing that in the program currently. This has been chosen so we can update the friction coefficient as a simulation parameter if necessary, and may have potential future applications as a deep learning parameter.
 
 The random thermal forces come from random collisions with solvent particles, which transfers energy in the crash. See equation below:
 
