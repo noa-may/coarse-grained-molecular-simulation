@@ -220,13 +220,7 @@ can be integrated analytically over a timestep $\Delta t$.
 This produces the following velocity update:
 
 $$
-\boxed{
-\mathbf{v}_i^{\text{new}}
-=
-c\mathbf{v}_i^{\text{old}}
-+
-\sigma_i\mathbf{R}_i
-}
+\boxed{\mathbf{v}_i^{\text{new}} = c\mathbf{v}_i^{\text{old}} + \sigma_i\mathbf{R}_i}
 $$
 
 where the damping coefficient is
@@ -245,17 +239,7 @@ $$
 Substituting these expressions gives the complete thermostat equation:
 
 $$
-\boxed{
-\mathbf{v}_i^{\text{new}}
-=
-e^{-\gamma\Delta t}\mathbf{v}_i^{\text{old}}
-+
-\sqrt{
-    \frac{k_B T}{m_i}
-    \left(1-e^{-2\gamma\Delta t}\right)
-}
-\mathbf{R}_i
-}
+\boxed{\mathbf{v}_i^{\text{new}} = e^{-\gamma\Delta t}\mathbf{v}_i^{\text{old}} + \sqrt{\frac{k_B T}{m_i}\left(1-e^{-2\gamma\Delta t}\right)}\mathbf{R}_i}
 $$
 
 Integration Resources (https://docs.openmm.org/latest/userguide/theory/04_integrators.html)
