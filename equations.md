@@ -252,16 +252,18 @@ $$
 
 To incorporate the deterministic forces, friction, and random thermal 
 fluctuations into our integration step, we will be using the BAOAB 
-integration scheme. This method separates the Langevin equation into 
+integration scheme. This is a numerical algorithm for evaluating the integration of the Langevin equation defined above. 
+
+This method separates the Langevin equation into 
 three different operations:
 
-- **B:** Updating the velocity based on deterministic forces.
+- **B:** Updating the velocity based on deterministic forces (first term in Langevin).
 - **A:** Updating the position based on the current velocity.
-- **O:** Updating the velocity based on friction and random thermal 
-  fluctuations using the Ornstein-Uhlenbeck equation described above.
+- **O:** Updating the velocity based on friction and random thermal
+  fluctuations using the Ornstein-Uhlenbeck equation described above (second term in Langevin).
 
 Instead of calculating all three contributions to the Langevin equation 
-at once, we perform these operations separately in a specific order.
+at once, we perform these operations separately in a specific order, suffixed with B.A.O.A.B.
 
 The BAOAB integration scheme consists of five steps:
 
@@ -269,7 +271,7 @@ The BAOAB integration scheme consists of five steps:
 
 Similar to our velocity Verlet integrator, we first update the velocity 
 of the particle over half of the integration time step using the 
-deterministic forces acting on the particle.
+**deterministic forces** acting on the particle.
 
 ```math
 \mathbf{v}_i^{(1)}
@@ -297,7 +299,7 @@ the particle over half of the integration time step.
 At this point, we introduce the effects of the solvent on our particles. 
 The velocity of each particle is updated based on its current velocity, 
 the friction coefficient, the target simulation temperature, and a 
-randomly generated vector.
+randomly generated vector. This is now updating the velocity of the particle using the **random thermal forces** in the Langevin equation.
 
 ```math
 \mathbf{v}_i^{(2)}
@@ -354,24 +356,18 @@ and harmonic bond forces using the new positions of all particles.
 \mathbf{F}_i(\mathbf{r}(t+\Delta t))
 ```
 
-Using these newly calculated forces, we perform the remaining 
-half-step velocity update.
-
-```math
-\mathbf{v}_i(t+\Delta t)
-=
-\mathbf{v}_i^{(2)}
-+
-\frac{\Delta t}{2m_i}
-\mathbf{F}_i(t+\Delta t)
-```
-
 This completes one full integration time step of the BAOAB 
-Langevin integrator.
+Langevin integrator. The newly calculated positions, velocities,
+and deterministic forces become the starting values for the next
+iteration.
 
-The process is then repeated for every time step of our simulation, 
-with a new random vector generated for every particle at every 
-time step.
+The integration loop then returns to Step 1 (B), where we perform
+the first half-step velocity update using the deterministic forces
+calculated at the end of the previous iteration.
+
+This process is repeated for every time step of the simulation,
+with a new random thermal vector generated for each particle
+during the Ornstein-Uhlenbeck update.
 
 One benefit of using the BAOAB integration scheme is that if we set 
 our friction coefficient to zero, both the frictional and stochastic 
