@@ -213,6 +213,8 @@ step to simulate the constantly changing thermal environment.
 
 Looking at the numerator, several phsyical properties are captured here. Higher temperature creates stronger thermal fluctuations, higher friction creates more thermal fluctuations, and higher mass can create larger random forces.
 
+Integration Resources for Langevin (https://docs.openmm.org/latest/userguide/theory/04_integrators.html)
+
 # Ornstein-Uhlenbeck Update Equation
 In the next part, we will use the BOAOB integration scheme, this requires that we first define the Ornstein-Uhlenbeck equation, which is the "O" in BOAOB.
 
@@ -245,7 +247,7 @@ $$
 \boxed{\mathbf{v}_i^{\text{new}} = e^{-\gamma\Delta t}\mathbf{v}_i^{\text{old}} + \sqrt{\frac{k_B T}{m_i}\left(1-e^{-2\gamma\Delta t}\right)}\mathbf{R}_i}
 $$
 
-Integration Resources (https://docs.openmm.org/latest/userguide/theory/04_integrators.html)
+
 ### BAOAB Langevin Integration Scheme
 
 To incorporate the deterministic forces, friction, and random thermal 
