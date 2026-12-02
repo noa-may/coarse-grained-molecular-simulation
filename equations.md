@@ -213,7 +213,10 @@ step to simulate the constantly changing thermal environment.
 
 Looking at the numerator, several phsyical properties are captured here. Higher temperature creates stronger thermal fluctuations, higher friction creates more thermal fluctuations, and higher mass can create larger random forces.
 
-To acheive this, the Ornstein-Uhlenbeck Update equation was used for the new velocity of a particle.
+# Ornstein-Uhlenbeck Update Equation
+In the next part, we will use the BOAOB integration scheme, this requires that we first define the Ornstein-Uhlenbeck equation, which is the "O" in BOAOB.
+
+The Ornstein-Uhlenbeck Update equation is used for the new velocity of a particle.
 
 The frictional and stochastic contributions to the Langevin equation 
 can be integrated analytically over a timestep $\Delta t$. 
