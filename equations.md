@@ -378,6 +378,10 @@ implementation.
 
 [Leimkuhler and Matthews (2013): Robust and efficient configurational molecular sampling via Langevin dynamics](https://doi.org/10.1063/1.4802990)
 
+[BAOAB Integrator - SciencePedia](https://www.bohrium.com/en/sciencepedia/feynman/keyword/baoab_integrator)
+
+[BAOAB Integrator vs LangevinIntegrator](https://github.com/openmm/openmm/issues/2396)
+
 # Center of Mass Distance
 This is the distance of the center of each protein from the other, given the mass of each protein.
 
